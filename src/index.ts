@@ -6,12 +6,15 @@ import { getUserChoices } from "./prompts.js";
 import { buildContext, runInstall, printSuccess } from "./utils.js";
 import { scaffold } from "./scaffold.js";
 
+// read at runtime: semantic-release bumps package.json after the build
+const { version } = fs.readJsonSync(path.join(__dirname, "..", "package.json"));
+
 const program = new Command();
 
 program
   .name("djs-boilerplate")
   .description("Scaffold a Discord.js bot project")
-  .version("1.0.2")
+  .version(version)
   .argument("[project-name]", "Name of the project")
   .action(async (projectNameArg?: string) => {
     console.log();
