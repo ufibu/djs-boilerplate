@@ -1,7 +1,7 @@
 import path from "path";
 import fs from "fs";
 import { pathToFileURL } from "url";
-import type { BotClient } from "../types/client";
+import type { BotClient } from "../types/client.js";
 
 export async function loadHelpers(client: BotClient): Promise<void> {
   const helpersDir = path.resolve(import.meta.dirname, "..", "helpers");

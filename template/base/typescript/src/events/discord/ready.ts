@@ -1,5 +1,5 @@
 import { Client, Events } from "discord.js";
-import type { Event } from "../../types/event";
+import type { Event } from "../../types/event.js";
 
 export default {
   name: Events.ClientReady,

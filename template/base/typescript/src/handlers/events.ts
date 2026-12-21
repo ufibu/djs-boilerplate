@@ -1,8 +1,8 @@
 import path from "path";
 import fs from "fs";
 import { pathToFileURL } from "url";
-import type { BotClient } from "../types/client";
-import type { Event } from "../types/event";
+import type { BotClient } from "../types/client.js";
+import type { Event } from "../types/event.js";
 
 export async function loadEvents(client: BotClient): Promise<void> {
   const eventsDir = path.resolve(import.meta.dirname, "..", "events");
