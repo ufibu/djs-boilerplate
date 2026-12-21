@@ -1,8 +1,31 @@
 name: publish
-on: push
+on:
+  push:
+    branches: [main]
+  pull_request:
 
 jobs:
   test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm test
+
+  release:
+    needs: test
+    if: github.event_name == 'push'
     runs-on: ubuntu-24.04
     permissions:
       contents: write
@@ -11,24 +34,21 @@ jobs:
       id-token: write
 
     steps:
-      - uses: actions/setup-node@v6
-        with:
-          node-version: 24
-
-      - name: Checkout 🛎
-        uses: actions/checkout@v6
+      - uses: actions/checkout@v6
 
       - uses: pnpm/action-setup@v4
         with:
           version: 10
 
-      - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: pnpm
 
-      - name: Build
-        run: pnpm build
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
 
-      - name: Semantic Release 🚀
+      - name: Semantic Release
         uses: cycjimmy/semantic-release-action@v6
         with:
           branch: main
