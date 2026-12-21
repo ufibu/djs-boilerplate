@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security problem
+    url: https://github.com/ufibu/djs-boilerplate/security/advisories/new
+    about: Please report it privately, not as an issue.
+  - name: discord.js question
+    url: https://discord.gg/djs
+    about: Questions about discord.js itself go to their server.

@@ -1,0 +1,75 @@
+name: Bug report
+description: The CLI or a generated bot doesn't work
+labels: [bug]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: djs-boilerplate version
+      description: "`npx djs-boilerplate --version`"
+      placeholder: 1.0.7
+    validations:
+      required: true
+
+  - type: input
+    id: node
+    attributes:
+      label: Node version and OS
+      placeholder: Node 24.1, Windows 11
+    validations:
+      required: true
+
+  - type: dropdown
+    id: package-manager
+    attributes:
+      label: Package manager
+      options: [npm, pnpm, bun]
+    validations:
+      required: true
+
+  - type: dropdown
+    id: language
+    attributes:
+      label: Language
+      options: [TypeScript, JavaScript]
+    validations:
+      required: true
+
+  - type: dropdown
+    id: commands
+    attributes:
+      label: Command style
+      options: [Slash, Prefix, Both]
+    validations:
+      required: true
+
+  - type: dropdown
+    id: src
+    attributes:
+      label: src/ folder
+      options: ["Yes", "No"]
+    validations:
+      required: true
+
+  - type: dropdown
+    id: database
+    attributes:
+      label: Database
+      options: [None, MongoDB]
+    validations:
+      required: true
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you ran, what you expected, what you got instead.
+    validations:
+      required: true
+
+  - type: textarea
+    id: output
+    attributes:
+      label: Error output
+      description: Paste the full error. Remove your bot token if it shows up.
+      render: shell

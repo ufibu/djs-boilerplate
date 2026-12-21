@@ -1,0 +1,24 @@
+name: Feature request
+description: A new option, template or change to the generated bot
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do
+      description: The problem first, e.g. "every bot I make needs a cooldown on commands".
+    validations:
+      required: true
+
+  - type: textarea
+    id: idea
+    attributes:
+      label: What you'd like the CLI to do
+      description: A new prompt, a new template file, a different default...
+
+  - type: checkboxes
+    id: pr
+    attributes:
+      label: Help
+      options:
+        - label: I'd like to open a PR for this
