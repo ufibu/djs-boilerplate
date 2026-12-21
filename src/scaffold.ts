@@ -38,25 +38,24 @@ export async function scaffold(
     ? path.join(projectDir, "src")
     : projectDir;
 
+  const prefix = ctx.useSrcFolder ? "src/" : "";
+  const pkgUpdated = fs.readJsonSync(pkgPath);
+
   if (ctx.useTypescript) {
-    const tsconfigPath = path.join(projectDir, "tsconfig.json");
-    if (fs.existsSync(tsconfigPath) && ctx.useSrcFolder) {
+    if (ctx.useSrcFolder) {
+      const tsconfigPath = path.join(projectDir, "tsconfig.json");
       const tsconfig = fs.readJsonSync(tsconfigPath);
       tsconfig.include = ["src/**/*.ts"];
       fs.writeJsonSync(tsconfigPath, tsconfig, { spaces: 2 });
     }
-
-    const pkgUpdated = fs.readJsonSync(pkgPath);
-    const prefix = ctx.useSrcFolder ? "src/" : "";
+    // tsc writes to dist/ with or without src/, since it strips the common root
     pkgUpdated.scripts.dev = `tsx ${prefix}index.ts`;
-    pkgUpdated.scripts.start = `node ${ctx.useSrcFolder ? "dist/" : ""}index.js`;
-    fs.writeJsonSync(pkgPath, pkgUpdated, { spaces: 2 });
+    pkgUpdated.scripts.start = "node dist/index.js";
   } else {
-    const pkgUpdated = fs.readJsonSync(pkgPath);
-    const prefix = ctx.useSrcFolder ? "src/" : "";
     pkgUpdated.scripts.start = `node ${prefix}index.js`;
-    fs.writeJsonSync(pkgPath, pkgUpdated, { spaces: 2 });
   }
+
+  fs.writeJsonSync(pkgPath, pkgUpdated, { spaces: 2 });
 
   const installers = getInstallers(ctx);
   for (const installer of installers) {
