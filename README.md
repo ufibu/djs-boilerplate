@@ -63,6 +63,16 @@ To register slash commands:
 pnpm deploy
 ```
 
+## Development
+
+```bash
+pnpm install
+pnpm build
+pnpm test
+```
+
+`pnpm test` scaffolds all 24 option combinations into `.smoke/`, builds the TypeScript ones and boots each bot until it fails at login. That catches template changes that quietly break one combination.
+
 ## License
 
 MIT
