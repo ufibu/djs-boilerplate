@@ -53,6 +53,11 @@ export const prefixInstaller: InstallerFn = (projectDir, codeDir, ctx) => {
     );
 
     content = content.replace(
+      `async function main() {`,
+      `client.prefixCommands = new Collection();\nclient.prefix = process.env.PREFIX || "!";\n\nasync function main() {`
+    );
+
+    content = content.replace(
       `  await loadHelpers(client);`,
       `  await loadHelpers(client);\n  await loadPrefixCommands(client);`
     );

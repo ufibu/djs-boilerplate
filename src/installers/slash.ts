@@ -49,6 +49,11 @@ export const slashInstaller: InstallerFn = (projectDir, codeDir, ctx) => {
     );
 
     content = content.replace(
+      `async function main() {`,
+      `client.slashCommands = new Collection();\n\nasync function main() {`
+    );
+
+    content = content.replace(
       `  await loadHelpers(client);`,
       `  await loadHelpers(client);\n  await loadSlashCommands(client);`
     );

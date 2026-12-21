@@ -53,6 +53,11 @@ export const bothInstaller: InstallerFn = (projectDir, codeDir, ctx) => {
     );
 
     content = content.replace(
+      `async function main() {`,
+      `client.slashCommands = new Collection();\nclient.prefixCommands = new Collection();\nclient.prefix = process.env.PREFIX || "!";\n\nasync function main() {`
+    );
+
+    content = content.replace(
       `  await loadHelpers(client);`,
       `  await loadHelpers(client);\n  await loadSlashCommands(client);\n  await loadPrefixCommands(client);`
     );
