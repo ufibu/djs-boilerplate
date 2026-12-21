@@ -3,11 +3,11 @@ import fs from "fs-extra";
 import type { InstallerFn } from "../types.js";
 import { copyExtras } from "../utils.js";
 
-export const prefixInstaller: InstallerFn = (projectDir, ctx) => {
-  copyExtras("prefix", ctx.language, projectDir);
+export const prefixInstaller: InstallerFn = (projectDir, codeDir, ctx) => {
+  copyExtras("prefix", ctx.language, codeDir);
 
   const ext = ctx.ext;
-  const indexPath = path.join(projectDir, `index.${ext}`);
+  const indexPath = path.join(codeDir, `index.${ext}`);
   let content = fs.readFileSync(indexPath, "utf-8");
 
   if (ctx.useTypescript) {
@@ -26,7 +26,7 @@ export const prefixInstaller: InstallerFn = (projectDir, ctx) => {
       `  await loadHelpers(client);\n  await loadPrefixCommands(client);`
     );
 
-    const clientPath = path.join(projectDir, "types", "client.ts");
+    const clientPath = path.join(codeDir, "types", "client.ts");
     let clientContent = fs.readFileSync(clientPath, "utf-8");
     clientContent = clientContent.replace(
       `import { Client, ClientOptions, Collection } from "discord.js";`,

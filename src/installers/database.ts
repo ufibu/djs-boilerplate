@@ -3,13 +3,13 @@ import fs from "fs-extra";
 import type { InstallerFn } from "../types.js";
 import { copyExtras, addPackageDependency } from "../utils.js";
 
-export const databaseInstaller: InstallerFn = (projectDir, ctx) => {
+export const databaseInstaller: InstallerFn = (projectDir, codeDir, ctx) => {
   if (ctx.database === "none") return;
 
-  copyExtras(`database-${ctx.database}`, ctx.language, projectDir);
+  copyExtras(`database-${ctx.database}`, ctx.language, codeDir);
 
   const ext = ctx.ext;
-  const indexPath = path.join(projectDir, `index.${ext}`);
+  const indexPath = path.join(codeDir, `index.${ext}`);
   let content = fs.readFileSync(indexPath, "utf-8");
 
   if (ctx.useTypescript) {

@@ -3,11 +3,11 @@ import fs from "fs-extra";
 import type { InstallerFn } from "../types.js";
 import { copyExtras, addScript } from "../utils.js";
 
-export const bothInstaller: InstallerFn = (projectDir, ctx) => {
-  copyExtras("both", ctx.language, projectDir);
+export const bothInstaller: InstallerFn = (projectDir, codeDir, ctx) => {
+  copyExtras("both", ctx.language, codeDir);
 
   const ext = ctx.ext;
-  const indexPath = path.join(projectDir, `index.${ext}`);
+  const indexPath = path.join(codeDir, `index.${ext}`);
   let content = fs.readFileSync(indexPath, "utf-8");
 
   if (ctx.useTypescript) {
@@ -26,7 +26,7 @@ export const bothInstaller: InstallerFn = (projectDir, ctx) => {
       `  await loadHelpers(client);\n  await loadSlashCommands(client);\n  await loadPrefixCommands(client);`
     );
 
-    const clientPath = path.join(projectDir, "types", "client.ts");
+    const clientPath = path.join(codeDir, "types", "client.ts");
     let clientContent = fs.readFileSync(clientPath, "utf-8");
     clientContent = clientContent.replace(
       `import { Client, ClientOptions, Collection } from "discord.js";`,
@@ -60,9 +60,8 @@ export const bothInstaller: InstallerFn = (projectDir, ctx) => {
 
   fs.writeFileSync(indexPath, content, "utf-8");
 
-  const deployCmd = ctx.useTypescript
-    ? `tsx utils/deploy-commands.${ext}`
-    : `node utils/deploy-commands.${ext}`;
+  const deployFile = `${ctx.useSrcFolder ? "src/" : ""}utils/deploy-commands.${ext}`;
+  const deployCmd = `${ctx.useTypescript ? "tsx" : "node"} ${deployFile}`;
   addScript(projectDir, "deploy", deployCmd);
 
   const envPath = path.join(projectDir, ".env.example");

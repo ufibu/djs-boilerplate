@@ -60,6 +60,6 @@ export async function scaffold(
 
   const installers = getInstallers(ctx);
   for (const installer of installers) {
-    installer(codeRoot, ctx);
+    installer(projectDir, codeRoot, ctx);
   }
 }

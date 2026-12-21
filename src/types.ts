@@ -15,4 +15,4 @@ export interface TemplateContext extends UserChoices {
   ext: string;
 }
 
-export type InstallerFn = (projectDir: string, ctx: TemplateContext) => void;
+export type InstallerFn = (projectDir: string, codeDir: string, ctx: TemplateContext) => void;
