@@ -73,6 +73,8 @@ pnpm test
 
 `pnpm test` scaffolds all 24 option combinations into `.smoke/`, builds the TypeScript ones and boots each bot until it fails at login. That catches template changes that quietly break one combination.
 
+See [CONTRIBUTING.md](CONTRIBUTING.md) before opening a PR.
+
 ## License
 
 MIT
