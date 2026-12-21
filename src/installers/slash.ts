@@ -1,7 +1,7 @@
 import path from "path";
 import fs from "fs-extra";
 import type { InstallerFn } from "../types.js";
-import { copyExtras, addScript } from "../utils.js";
+import { copyExtras, addScript, patch } from "../utils.js";
 
 export const slashInstaller: InstallerFn = (projectDir, codeDir, ctx) => {
   copyExtras("slash", ctx.language, codeDir);
@@ -11,49 +11,46 @@ export const slashInstaller: InstallerFn = (projectDir, codeDir, ctx) => {
   let content = fs.readFileSync(indexPath, "utf-8");
 
   if (ctx.useTypescript) {
-    content = content.replace(
+    content = patch(
+      content,
       `import { loadHelpers } from "./handlers/helpers.js";`,
       `import { loadHelpers } from "./handlers/helpers.js";\nimport { loadSlashCommands } from "./handlers/commands.js";`
     );
 
-    content = content.replace(
-      `const client = new BotClient({`,
-      `const client = new BotClient({`
-    );
-
-    content = content.replace(
+    content = patch(
+      content,
       `  await loadHelpers(client);`,
       `  await loadHelpers(client);\n  await loadSlashCommands(client);`
     );
 
     const clientPath = path.join(codeDir, "types", "client.ts");
     let clientContent = fs.readFileSync(clientPath, "utf-8");
-    clientContent = clientContent.replace(
+    clientContent = patch(
+      clientContent,
       `import { Client, ClientOptions, Collection } from "discord.js";`,
       `import { Client, ClientOptions, Collection } from "discord.js";\nimport type { SlashCommand } from "./command.js";`
     );
-    clientContent = clientContent.replace(
+    clientContent = patch(
+      clientContent,
       `  owner: string;`,
       `  owner: string;\n  slashCommands: Collection<string, SlashCommand> = new Collection();`
     );
     fs.writeFileSync(clientPath, clientContent, "utf-8");
   } else {
-    content = content.replace(
+    content = patch(
+      content,
       `const { loadHelpers } = require("./handlers/helpers");`,
       `const { loadHelpers } = require("./handlers/helpers");\nconst { loadSlashCommands } = require("./handlers/commands");`
     );
 
-    content = content.replace(
-      `const client = new Client({`,
-      `const client = new Client({`
-    );
-
-    content = content.replace(
+    content = patch(
+      content,
       `async function main() {`,
       `client.slashCommands = new Collection();\n\nasync function main() {`
     );
 
-    content = content.replace(
+    content = patch(
+      content,
       `  await loadHelpers(client);`,
       `  await loadHelpers(client);\n  await loadSlashCommands(client);`
     );

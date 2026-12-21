@@ -55,22 +55,13 @@ export function addScript(
   fs.writeJsonSync(pkgPath, pkg, { spaces: 2 });
 }
 
-export function modifyFile(
-  filePath: string,
-  search: string,
-  replacement: string
-): void {
-  const content = fs.readFileSync(filePath, "utf-8");
-  fs.writeFileSync(filePath, content.replace(search, replacement), "utf-8");
-}
-
-export function appendAfter(
-  filePath: string,
-  search: string,
-  addition: string
-): void {
-  const content = fs.readFileSync(filePath, "utf-8");
-  fs.writeFileSync(filePath, content.replace(search, search + "\n" + addition), "utf-8");
+// Template edits are plain string replaces, so a reworded template would
+// otherwise produce a broken project without any error.
+export function patch(content: string, search: string, replacement: string): string {
+  if (!content.includes(search)) {
+    throw new Error(`Template patch failed, could not find: ${search}`);
+  }
+  return content.replace(search, replacement);
 }
 
 export function getInstallCommand(pm: UserChoices["packageManager"]): string {

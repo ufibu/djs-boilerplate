@@ -1,7 +1,7 @@
 import path from "path";
 import fs from "fs-extra";
 import type { InstallerFn } from "../types.js";
-import { copyExtras, addPackageDependency } from "../utils.js";
+import { copyExtras, addPackageDependency, patch } from "../utils.js";
 
 export const databaseInstaller: InstallerFn = (projectDir, codeDir, ctx) => {
   if (ctx.database === "none") return;
@@ -13,18 +13,21 @@ export const databaseInstaller: InstallerFn = (projectDir, codeDir, ctx) => {
   let content = fs.readFileSync(indexPath, "utf-8");
 
   if (ctx.useTypescript) {
-    content = content.replace(
+    content = patch(
+      content,
       `import { loadHelpers } from "./handlers/helpers.js";`,
       `import { loadHelpers } from "./handlers/helpers.js";\nimport { connectDatabase } from "./handlers/manager/database.js";`
     );
   } else {
-    content = content.replace(
+    content = patch(
+      content,
       `const { loadHelpers } = require("./handlers/helpers");`,
       `const { loadHelpers } = require("./handlers/helpers");\nconst { connectDatabase } = require("./handlers/manager/database");`
     );
   }
 
-  content = content.replace(
+  content = patch(
+    content,
     `  client.login(process.env.BOT_TOKEN);`,
     `  await connectDatabase();\n\n  client.login(process.env.BOT_TOKEN);`
   );
