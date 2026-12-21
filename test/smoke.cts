@@ -75,8 +75,7 @@ function check(dir: string, choices: UserChoices) {
     for (const file of listFiles(codeDir, ".js")) {
       execFileSync(process.execPath, ["--check", file]);
     }
-    const start = pkg.scripts.start.split(" ").pop();
-    if (!fs.existsSync(path.join(dir, start))) throw new Error(`start points at a missing file: ${start}`);
+    boot(dir, pkg.scripts.start.split(" ").pop());
     return;
   }
 
@@ -85,8 +84,24 @@ function check(dir: string, choices: UserChoices) {
   } catch (err: any) {
     throw new Error(err.stdout || err.message);
   }
-  const start = pkg.scripts.start.split(" ").pop();
-  if (!fs.existsSync(path.join(dir, start))) throw new Error(`start points at a missing file after tsc: ${start}`);
+  boot(dir, pkg.scripts.start.split(" ").pop());
+}
+
+// Without a token the bot should load every handler and then die at login
+// (or at the database check). Anything else means the wiring is broken.
+function boot(dir: string, entry: string) {
+  if (!fs.existsSync(path.join(dir, entry))) throw new Error(`start points at a missing file: ${entry}`);
+
+  const env = { ...process.env, BOT_TOKEN: "", MONGO_URI: "" };
+  let output = "";
+  try {
+    execFileSync(process.execPath, [entry], { cwd: dir, env, encoding: "utf-8", stdio: "pipe", timeout: 20000 });
+  } catch (err: any) {
+    output = `${err.stdout ?? ""}${err.stderr ?? ""}`;
+  }
+  if (!/TokenInvalid|MONGO_URI is not set/.test(output)) {
+    throw new Error(`bot did not reach login:\n${output.trim().split("\n").slice(0, 8).join("\n")}`);
+  }
 }
 
 function listFiles(dir: string, suffix: string): string[] {
